@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PageMind – Settings</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="page">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" role="navigation" aria-label="Settings navigation">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" fill="url(#g1)"/>
+            <path d="M8 11.5h8M8 8.5h5M8 14.5h6" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="g1" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#6366f1"/>
+                <stop offset="100%" stop-color="#8b5cf6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">PageMind</div>
+          <div class="brand-sub">AI Page Summarizer</div>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <a class="nav-link active" href="#api" aria-current="page">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          API Configuration
+        </a>
+        <a class="nav-link" href="#advanced">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Advanced
+        </a>
+        <a class="nav-link" href="#about">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          About
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="content" role="main">
+
+      <!-- Status Banner -->
+      <div class="banner" id="banner" hidden role="alert" aria-live="assertive"></div>
+
+      <!-- ── API Section ───────────────────────────────────────────── -->
+      <section class="section" id="api" aria-labelledby="apiHeading">
+        <h1 class="section-title" id="apiHeading">API Configuration</h1>
+        <p class="section-desc">PageMind calls your AI provider directly from your browser. Your API key is stored locally and never shared with anyone.</p>
+
+        <div class="card">
+          <div class="field">
+            <label class="label" for="providerSelect">AI Provider</label>
+            <p class="field-desc">Choose which AI service to use for summarization.</p>
+            <select class="select" id="providerSelect" aria-describedby="providerHint">
+              <option value="">— Select a provider —</option>
+              <option value="gemini">Google Gemini</option>
+            </select>
+            <p class="field-hint" id="providerHint"></p>
+          </div>
+
+          <div class="field">
+            <label class="label" for="modelInput">Model <span class="label-optional">(optional)</span></label>
+            <p class="field-desc">Leave blank to use the recommended default for your provider.</p>
+            <input class="input" id="modelInput" type="text" placeholder="e.g. gemini-2.5-flash  gemini-2.5-pro" autocomplete="off" spellcheck="false" />
+          </div>
+
+          <div class="field">
+            <label class="label" for="apiKeyInput">API Key</label>
+            <p class="field-desc">Your key is stored in <code>chrome.storage.local</code> on this device only.</p>
+            <div class="input-group">
+              <input class="input" id="apiKeyInput" type="password" placeholder="sk-…  or  AIza…  or  sk-ant-…" autocomplete="off" spellcheck="false" aria-describedby="keyHint" />
+              <button class="btn-icon" id="toggleKeyVisibility" type="button" aria-label="Show/hide API key" title="Toggle visibility">
+                <svg id="eyeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+            <p class="field-hint" id="keyHint">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Keys are never sent to PageMind servers. API calls go directly to your provider.
+            </p>
+          </div>
+
+          <div class="field-row">
+            <button class="btn btn-primary" id="saveBtn" type="button">Save Settings</button>
+            <button class="btn btn-test" id="testBtn" type="button">Test Connection</button>
+            <button class="btn btn-danger" id="clearKeyBtn" type="button">Remove Key</button>
+          </div>
+        </div>
+
+        <!-- Provider info cards -->
+         <div>
+          <a class="provider-card" href="https://makersuite.google.com/app/apikey" target="_blank" rel="noopener" data-provider="gemini">
+            <div class="provider-name">Google Gemini</div>
+            <div class="provider-detail">Gemini 2.5 Flash · Free tier available</div>
+            <div class="provider-link">Get API key →</div>
+          </a>
+        </div>
+      </section>
+
+      <!-- ── Advanced Section ──────────────────────────────────────── -->
+      <section class="section" id="advanced" aria-labelledby="advancedHeading">
+        <h2 class="section-title" id="advancedHeading">Advanced Settings</h2>
+
+        <div class="card">
+          <div class="field">
+            <label class="label">Summary Cache</label>
+            <p class="field-desc">Summaries are cached for 24 hours to avoid duplicate API calls.</p>
+            <button class="btn btn-secondary" id="clearCacheBtn" type="button">
+              Clear All Cached Summaries
+            </button>
+          </div>
+
+          <div class="field" style="border-top: 1px solid var(--border); padding-top: 16px;">
+            <label class="label">Reset Extension</label>
+            <p class="field-desc">Remove all stored data including your API key, cached summaries, and settings.</p>
+            <button class="btn btn-danger" id="resetAllBtn" type="button">Reset All Data</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── About Section ─────────────────────────────────────────── -->
+      <section class="section" id="about" aria-labelledby="aboutHeading">
+        <h2 class="section-title" id="aboutHeading">About PageMind</h2>
+        <div class="card about-card">
+          <div class="about-logo" aria-hidden="true">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" fill="url(#g2)"/>
+              <path d="M8 11.5h8M8 8.5h5M8 14.5h6" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+              <defs>
+                <linearGradient id="g2" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#6366f1"/>
+                  <stop offset="100%" stop-color="#8b5cf6"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <h3 class="about-name">PageMind v1.0.0</h3>
+          <p class="about-desc">A privacy-first AI summarizer for Chrome. Reads any webpage and generates structured summaries, key insights, and in-page highlights.</p>
+          <div class="about-features">
+            <div class="about-feature">✓ Manifest V3 · Zero tracking</div>
+            <div class="about-feature">✓ API keys never leave your device</div>
+            <div class="about-feature">✓ Supports Gemini</div>
+            <div class="about-feature">✓ Smart content extraction</div>
+            <div class="about-feature">✓ 24-hour summary cache</div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
